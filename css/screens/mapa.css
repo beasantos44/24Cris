@@ -1,0 +1,226 @@
+
+.map-screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+}
+
+.map-content {
+    width: min(100%, 950px);
+    text-align: center;
+    animation: mapEntrance 1s ease both;
+}
+
+.map-eyebrow {
+    color: #d9b77e;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.map-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 8vw, 48px);
+    line-height: 1.15;
+    font-weight: normal;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.map-intro {
+    max-width: 900px;
+    margin: 0 auto 28px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.map-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+}
+
+.legend-number {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #d9b77e;
+    color: #172033;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+#destination-map {
+    width: 100%;
+    height: 480px;
+    border: 1px solid rgba(217, 183, 126, 0.55);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.map-hint {
+    margin-top: 18px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Marcadores personalizados */
+
+.destination-marker {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #d9b77e;
+    color: #172033;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Janelas dos marcadores */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+}
+
+.leaflet-popup-content {
+    margin: 15px;
+    text-align: center;
+}
+
+.map-popup-title {
+    color: #172033;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.map-popup-description {
+    color: #555555;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.map-popup-button {
+    display: inline-block;
+    border: none;
+    border-radius: 20px;
+    padding: 9px 16px;
+    background: #172033;
+    color: #ffffff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.map-popup-button:hover {
+    background: #34445f;
+}
+
+@keyframes mapEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Telemóveis */
+
+@media (max-width: 600px) {
+    .map-screen {
+        padding: 35px 15px;
+    }
+
+    .map-intro {
+        font-size: 14px;
+    }
+
+    .map-legend {
+        gap: 12px;
+    }
+
+    .legend-item {
+        font-size: 11px;
+    }
+
+    #destination-map {
+        height: 420px;
+        border-radius: 14px;
+    }
+}
+/* Botão voltar */
+
+.back-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 18px;
+    border: 1px solid rgba(217, 183, 126, 0.45);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.back-button:hover {
+    background: rgba(217, 183, 126, 0.18);
+    border-color: #d9b77e;
+    transform: translateX(-3px);
+}
+
+@media (max-width: 600px) {
+    .back-button {
+        top: 15px;
+        left: 15px;
+        padding: 9px 14px;
+        font-size: 10px;
+    }
+}

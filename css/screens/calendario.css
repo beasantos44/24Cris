@@ -1,0 +1,386 @@
+
+/* =====================================
+   CALENDÁRIO
+===================================== */
+
+.calendar-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px;
+    text-align: center;
+}
+
+.calendar-content {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px 20px;
+}
+
+.calendar-eyebrow,
+.calendar-intro,
+.date-reveal,
+.calendar-button {
+    animation: calendarEntrance 1s ease both;
+}
+
+.calendar-eyebrow {
+    color: #d6b36a;
+    font: 9px Arial, sans-serif;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.calendar-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 8vw, 48px);
+    line-height: 1.15;
+    font-weight: normal;
+    color: white;
+    margin-bottom: 18px;
+}
+
+.calendar-intro {
+    font: 16px/1.8 Georgia, serif;
+    color: rgba(255,255,255,.75);
+    max-width: 420px;
+    margin: 0 auto 15px;
+}
+
+/* =====================================
+   FOLHAS DO CALENDÁRIO
+===================================== */
+
+.calendar-flip {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1;
+    margin: 15px auto;
+    perspective: 1400px;
+}
+
+.calendar-page {
+    position: absolute;
+    inset: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f8f0df;
+    color: #263044;
+    border-radius: 4px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    transform-origin: left center;
+    backface-visibility: hidden;
+    font-family: Georgia, serif;
+}
+
+/* Ordem e velocidade das folhas */
+
+.page-december { z-index: 5; animation: flipPage 1.4s ease-in-out 3s forwards; }
+.page-january  { z-index: 4; animation: flipPage 1.4s ease-in-out 5.2s forwards; }
+.page-february { z-index: 3; animation: flipPage 1.4s ease-in-out 7.4s forwards; }
+.page-march    { z-index: 2; animation: flipPage 1.4s ease-in-out 9.6s forwards; }
+.page-april    { z-index: 1; animation: aprilReveal 1s ease 11.2s both; }
+
+/* Cabeçalho */
+
+.calendar-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header p {
+    color: #a18454;
+    font: 8px Arial, sans-serif;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+}
+
+.calendar-header h2 {
+    color: #344052;
+    font: normal 25px Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.calendar-header h2 span {
+    color: #a18454;
+    font: italic 21px Georgia, serif;
+}
+
+/* Dias */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-grid span {
+    min-height: 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #455064;
+    font: 13px Georgia, serif;
+}
+
+.calendar-grid span:nth-child(-n+7) {
+    color: #a18454;
+    font: 8px Arial, sans-serif;
+    letter-spacing: .5px;
+}
+
+.calendar-grid .empty {
+    visibility: hidden;
+}
+
+/* Dias destacados */
+
+.calendar-grid .highlight {
+    background: #d6b36a;
+    color: #263044;
+    border-radius: 50%;
+    font-weight: bold;
+    box-shadow: 0 0 18px rgba(214,179,106,.7);
+}
+
+.date-23 { animation: highlightDate .8s ease 11.8s both; }
+.date-24 { animation: highlightDate .8s ease 12.5s both; }
+.date-25 { animation: highlightDate .8s ease 13.2s both; }
+
+/* Legenda */
+
+.calendar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+    color: #6f6045;
+    font: italic 12px Georgia, serif;
+}
+
+.calendar-footer span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d6b36a;
+}
+
+/* =====================================
+   REVELAÇÃO FINAL
+===================================== */
+
+.date-reveal {
+    margin: 35px auto 30px;
+    text-align: center;
+    animation-delay: 13.8s;
+}
+
+.date-reveal p:first-child {
+    color: #d6b36a;
+    font: 9px Arial, sans-serif;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+.date-reveal h3 {
+    color: white;
+    font: normal clamp(23px, 5vw, 32px) Georgia, serif;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.date-reveal p:last-child {
+    color: rgba(255,255,255,.75);
+    font: italic 15px Georgia, serif;
+}
+
+/* Botão */
+
+.calendar-button {
+    margin-top: 5px;
+    padding: 16px 30px;
+    border: 1px solid rgba(214,179,106,.8);
+    border-radius: 2px;
+    background: transparent;
+    color: #e6c982;
+    font: 9px Arial, sans-serif;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all .4s ease;
+    animation-delay: 14.2s;
+}
+
+.calendar-button:hover {
+    background: #d6b36a;
+    color: #17243a;
+    box-shadow: 0 0 25px rgba(214,179,106,.2);
+}
+
+.calendar-button span {
+    font-size: 16px;
+}
+
+/* =====================================
+   ANIMAÇÕES
+===================================== */
+
+@keyframes flipPage {
+    to { transform: rotateY(-180deg); }
+}
+
+@keyframes aprilReveal {
+   
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes highlightDate {
+    0% { transform: scale(1); }
+    60% {
+        transform: scale(1.3);
+        box-shadow: 0 0 25px rgba(214,179,106,.9);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 18px rgba(214,179,106,.7);
+    }
+}
+
+@keyframes calendarEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   TELEMÓVEIS
+===================================== */
+
+@media (max-width: 480px) {
+    .calendar-content {
+        padding: 25px 12px;
+    }
+
+    .calendar-eyebrow {
+        letter-spacing: 3px;
+    }
+
+    .calendar-intro {
+        font-size: 14px;
+    }
+
+    .calendar-flip {
+        max-width: 340px;
+    }
+
+    .calendar-page {
+        padding: 20px 13px;
+    }
+
+    .calendar-header h2 {
+        font-size: 22px;
+    }
+
+    .calendar-header h2 span {
+        font-size: 19px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-grid span {
+        min-height: 29px;
+        font-size: 12px;
+    }
+
+    .calendar-grid span:nth-child(-n+7) {
+        font-size: 7px;
+    }
+
+    .date-reveal {
+        margin: 28px auto;
+    }
+
+    .calendar-button {
+        padding: 15px 20px;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+}
+
+/* Respeitar preferência por movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+    .calendar-page,
+    .date-23,
+    .date-24,
+    .date-25,
+    .calendar-eyebrow,
+    .calendar-intro,
+    .date-reveal,
+    .calendar-button {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Botão voltar */
+
+.back-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 18px;
+    border: 1px solid rgba(217, 183, 126, 0.45);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.back-button:hover {
+    background: rgba(217, 183, 126, 0.18);
+    border-color: #d9b77e;
+    transform: translateX(-3px);
+}
+
+@media (max-width: 600px) {
+    .back-button {
+        top: 15px;
+        left: 15px;
+        padding: 9px 14px;
+        font-size: 10px;
+    }
+}

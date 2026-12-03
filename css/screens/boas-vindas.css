@@ -1,0 +1,255 @@
+
+/* =====================================
+   OPERAÇÃO CRIS — BOAS-VINDAS
+===================================== */
+
+.welcome-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 1000px;
+    animation: welcomeEntrance 1.2s ease both;
+}
+
+/* Identificação da missão */
+
+.welcome-eyebrow {
+    color: #d6b36a;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+/* Título */
+
+.welcome-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 8vw, 48px);
+    line-height: 1.15;
+    font-weight: normal;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.welcome-content h1 span {
+    color: #d6b36a;
+    font-style: italic;
+}
+
+/* Separador */
+
+.gold-divider {
+    width: 65px;
+    height: 1px;
+    background: #d6b36a;
+    margin: 0 auto 30px;
+}
+
+/* Mensagens */
+
+.welcome-message {
+    color: #d6b36a;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.welcome-description {
+    max-width: 900px;
+    margin: 0 auto 17px;
+    color: #d5d9e0;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.welcome-final {
+    margin-top: 27px;
+    color: #d6b36a;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* Carimbo confidencial */
+
+.mission-stamp {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: fit-content;
+    margin: 35px auto;
+    padding: 12px 25px;
+    border: 1px solid rgba(214, 179, 106, 0.5);
+    color: #d6b36a;
+    transform: rotate(-3deg);
+}
+
+.mission-stamp span {
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.mission-stamp strong {
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+/* Botão */
+
+.continue-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 17px 30px;
+    border: 1px solid #d6b36a;
+    background: #d6b36a;
+    color: #101827;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+}
+
+.continue-button:hover {
+    background: transparent;
+    color: #d6b36a;
+    box-shadow: 0 0 25px rgba(214, 179, 106, 0.2);
+}
+
+.continue-button span {
+    font-size: 18px;
+}
+
+/* Texto final */
+
+.welcome-footer {
+    margin-top: 35px;
+    color: #8490a2;
+    font-size: 9px;
+    letter-spacing: 3px;
+    line-height: 1.8;
+}
+
+/* Animações */
+
+@keyframes welcomeEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes starGlow {
+    0%, 100% {
+        opacity: 0.65;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* Telemóveis */
+
+@media (max-width: 480px) {
+
+    .welcome-screen {
+        padding: 40px 22px;
+    }
+
+    .welcome-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .welcome-description {
+        font-size: 14px;
+    }
+
+    .welcome-message {
+        font-size: 21px;
+    }
+
+    .welcome-final {
+        font-size: 17px;
+    }
+
+    .continue-button {
+        padding: 16px 22px;
+        font-size: 10px;
+    }
+
+    .welcome-footer {
+        font-size: 8px;
+    }
+}
+
+/* Respeitar preferência por movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-content,
+    .mission-icon span {
+        animation: none;
+    }
+}
+
+/* Botão voltar */
+
+.back-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 18px;
+    border: 1px solid rgba(217, 183, 126, 0.45);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.back-button:hover {
+    background: rgba(217, 183, 126, 0.18);
+    border-color: #d9b77e;
+    transform: translateX(-3px);
+}
+
+@media (max-width: 600px) {
+    .back-button {
+        top: 15px;
+        left: 15px;
+        padding: 9px 14px;
+        font-size: 10px;
+    }
+}

@@ -1,0 +1,157 @@
+
+<section class="envelope-screen">
+
+    <button class="back-button" data-back>
+        <span>←</span> VOLTAR
+    </button>
+
+    <div class="envelope-content">
+
+        <p class="eyebrow">24ª Edição</p>
+
+        <h1>Muitos Parabéns Amor!</h1>
+
+        <p class="intro">
+            Preparei-te uma pequena surpresa! Espero que gostes ❤️‍🔥
+        </p>
+
+        <p class="instruction">
+            Existe uma mensagem à tua espera...
+        </p>
+
+        <!-- Controlo da abertura do envelope -->
+        <input
+            type="checkbox"
+            id="open-envelope"
+            class="envelope-toggle"
+        >
+
+        <!-- Envelope -->
+        <div class="envelope-click-area">
+
+            <div class="envelope">
+
+                <div class="letter">
+
+                    <!-- Painel da segunda palavra-passe -->
+                    <div class="letter-locked" id="letter-locked">
+
+                        <span class="lock-icon">🔒</span>
+
+                        <p class="letter-label">MENSAGEM PRIVADA</p>
+
+                        <h2>Uma última surpresa...</h2>
+
+                        <p>
+                            Esta carta é só para quem conhece
+                            o nosso pequeno segredo.
+                        </p>
+
+                        <form id="letter-password-form">
+
+                            <label for="letter-password">
+                                Palavra-passe
+                            </label>
+
+                            <input
+                                type="password"
+                                id="letter-password"
+                                placeholder="Escreve a palavra-passe..."
+                                autocomplete="off"
+                                required
+                            >
+
+                            <p
+                                id="letter-password-error"
+                                class="letter-password-error"
+                                aria-live="polite"
+                            ></p>
+
+                            <button
+                                type="submit"
+                                class="letter-password-button"
+                            >
+                                DESBLOQUEAR CARTA
+                                <span>→</span>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- Conteúdo da carta -->
+                    <div
+                        class="letter-unlocked"
+                        id="letter-unlocked"
+                        hidden
+                    >
+
+                        <p class="letter-label">DESTINATÁRIO:</p>
+
+                        <h2>Cris</h2>
+
+                        <div class="letter-line"></div>
+
+                        <div class="letter-message">
+
+                            <!-- SUBSTITUI ESTE TEXTO PELA TUA MENSAGEM -->
+                            <p>
+                                Muitos Parabéns Meu Amor,
+
+                                Os teus 24 anos já são especiais, mas ser também o primeiro aniversário que passamos juntos, torna este duplamente especial! Que venham todos os outros e que eu esteja ao teu lado para os celebrar contigo!
+
+                                És a pessoa mais especial que tenho na vida e não é só por ter a sorte de seres meu namorado (bónus para mim), tu és incrível, tens uma alma tão pura, fazes os impossíveis para ajudares toda a gente mesmo quando estás atolado em coisas. És simpático, engraçado, carinhoso, meigo, tens uma paciência invejável e tudo o que metes na cabeça alcanças.
+
+                                Como namorado és perfeito, tratas-me tão bem, mimas-me e desfazes todas as minhas inseguranças, mostras-me todos os dias a maior certeza da minha vida: Vamos construir uma vida muito linda e cheia de amor!
+
+                                Tenho imenso orgulho em ti e em tudo o que alcanças-te! Todos os objetivos e sonhos que tenhas vão-se realizar e eu vou apoiar-te em todos eles e fazer tudo o que estiver ao meu alcance para seres feliz.
+
+                                Amo-te com todo o meu ser! Ontem, Hoje e Amanhã.
+
+
+                                P.S.: Não é por ser de informática que não gosto de papel, há uma versão original em papel 😜
+                            </p>
+
+                        </div>
+
+                        <p class="letter-signature">
+                            Da tua pombinha,
+                            <span>Bea ❤️‍🔥</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="envelope-back"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-seal">C</div>
+
+            </div>
+
+        </div>
+
+        <p class="click-hint">
+            Clica no envelope para abrir a tua mensagem
+        </p>
+
+        <!-- Só aparece depois de desbloquear a carta -->
+        <div class="after-open" id="after-open">
+
+            <p class="secret-message">
+                A primeira parte da missão começa aqui.
+                Estás pronto para descobrir o que preparei?
+            </p>
+
+            <button class="continue-button" data-go="boas-vindas">
+                ACEITAR MISSÃO
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>

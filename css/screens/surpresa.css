@@ -1,0 +1,259 @@
+
+/* =====================================
+   OPERAÇÃO CRIS — SURPRESA FINAL
+===================================== */
+
+.surprise-screen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 85px 20px 60px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.surprise-content {
+    width: min(100%, 1000px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.surprise-eyebrow,
+.surprise-label {
+    color: #d6b477;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.surprise-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.surprise-date {
+    color: #d6b477;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    margin: 20px 0 10px;
+}
+
+.surprise-intro {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 35px;
+}
+
+.surprise-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 16px;
+    margin-bottom: 45px;
+}
+
+.surprise-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.surprise-section {
+    margin: 45px auto;
+}
+
+.surprise-section h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.surprise-section > p:not(.surprise-label) {
+    color: rgba(255, 255, 255, 0.75);
+    margin: 6px 0;
+}
+
+
+/* =====================================
+   ACTIVIDADES
+===================================== */
+
+.surprise-activities {
+    max-width: 650px;
+    margin: 25px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.surprise-activity {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 22px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+}
+
+.activity-time {
+    min-width: 65px;
+    color: #d6b477;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.surprise-activity div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.surprise-activity strong {
+    font-size: 1rem;
+}
+
+.surprise-activity div span {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+}
+
+
+/* =====================================
+   MENSAGEM FINAL
+===================================== */
+
+.surprise-ending {
+    margin: 65px auto 20px;
+}
+
+.surprise-ending p {
+    font-family: Georgia, serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic;
+}
+
+.surprise-ending span {
+    display: block;
+    margin-top: 18px;
+    color: #d6b477;
+}
+
+
+/* =====================================
+   BOTÃO VOLTAR
+===================================== */
+
+.back-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid rgba(217, 183, 126, 0.45);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.back-button:hover {
+    background: rgba(217, 183, 126, 0.18);
+    border-color: #d9b77e;
+    transform: translateX(-3px);
+}
+
+
+/* =====================================
+   REPETIR SURPRESA
+===================================== */
+
+.surprise-actions {
+    display: flex;
+    justify-content: center;
+    margin: 35px auto 10px;
+}
+
+.repeat-surprise-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 14px 25px;
+
+    border: 1px solid #d6b77a;
+    border-radius: 30px;
+
+    background: transparent;
+    color: #e5c995;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.repeat-surprise-button:hover {
+    background: #d6b77a;
+    color: #17131b;
+    transform: translateY(-3px);
+}
+
+.repeat-surprise-button span {
+    font-size: 17px;
+}
+
+
+/* =====================================
+   RESPONSIVO
+===================================== */
+
+@media (max-width: 600px) {
+
+    .surprise-screen {
+        padding: 75px 18px 40px;
+    }
+
+    .surprise-back-button {
+        top: 18px;
+        left: 18px;
+    }
+
+    .surprise-image {
+        height: 230px;
+    }
+
+    .surprise-activity {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .activity-time {
+        min-width: 55px;
+        font-size: 1rem;
+    }
+
+    .repeat-surprise-button {
+        width: 100%;
+        padding: 14px 18px;
+    }
+}

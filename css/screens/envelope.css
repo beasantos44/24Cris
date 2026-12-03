@@ -1,0 +1,592 @@
+
+/* =====================================
+   OPERAÇÃO CRIS — ECRÃ DO ENVELOPE
+===================================== */
+
+.envelope-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.envelope-content {
+    width: 100%;
+    max-width: 700px;
+}
+
+/* Textos introdutórios */
+
+.eyebrow {
+    color: #d6b36a;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+.envelope-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 8vw, 48px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 25px rgba(214, 179, 106, 0.2);
+}
+
+.intro {
+    color: #e6e6e6;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.instruction {
+    color: #d6b36a;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+}
+
+/* =====================================
+   CONTROLO DA ABERTURA
+===================================== */
+
+.envelope-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Área clicável */
+
+.envelope-click-area {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: min(320px, 85vw);
+    height: 210px;
+    margin-top: 85px;
+    transition:
+        width 1s ease,
+        height 1s ease,
+        margin 1s ease;
+}
+
+/* Parte de trás do envelope */
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #d6b36a, #a77c37);
+    border-radius: 5px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    z-index: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* Carta */
+
+.letter {
+    position: absolute;
+    left: 7%;
+    bottom: 8px;
+    width: 86%;
+    height: 185px;
+    padding: 10px 10px;
+    overflow: hidden;
+    background: #f8f0df;
+    color: #263044;
+    border-radius: 3px;
+    z-index: 2;
+
+    transition:
+        transform 1s ease,
+        bottom 1s ease,
+        width 1s ease,
+        height 1s ease,
+        padding 1s ease;
+}
+
+.letter-label {
+    color: #9a773c;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.letter h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+.letter-line {
+    width: 45px;
+    height: 1px;
+    background: #c6a15c;
+    margin: 12px auto 10px;
+
+
+}
+
+.letter-message {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.letter-message p {
+    margin-bottom: 4px;
+}
+
+.letter-signature {
+    margin-top: 25px;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.letter-signature span {
+    display: block;
+    margin-top: 5px;
+    color: #a77c37;
+    font-size: 17px;
+}
+
+/* =====================================
+   PARTE DA FRENTE DO ENVELOPE
+===================================== */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #c59b50, #a77c37);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 5px 5px;
+    z-index: 4;
+    transition: opacity 0.6s ease;
+}
+
+/* Aba superior */
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(160deg, #e0bf79, #b88d47);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.9s ease;
+    z-index: 5;
+}
+
+/* Selo */
+
+.envelope-seal {
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #17243a;
+    color: #d6b36a;
+    border: 2px solid #e4c47e;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    z-index: 6;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.4s ease;
+}
+
+/* Instrução para clicar */
+
+.click-hint {
+    color: #d6b36a;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 25px;
+    animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* =====================================
+   SEGUNDA PALAVRA-PASSE
+===================================== */
+
+.letter-locked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    color: #263044;
+}
+
+.lock-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.letter-locked h2 {
+    font-size: 24px;
+    margin: 8px 0 12px;
+}
+
+.letter-locked > p:not(.letter-label) {
+    max-width: 330px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#letter-password-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 320px;
+}
+
+#letter-password-form label {
+    color: #8d6b36;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+#letter-password {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d6c49f;
+    border-radius: 4px;
+    background: #fffdf8;
+    color: #263044;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+}
+
+#letter-password:focus {
+    border-color: #a77c37;
+    box-shadow: 0 0 0 3px rgba(167, 124, 55, 0.12);
+}
+
+.letter-password-error {
+    min-height: 16px;
+    color: #a33d3d;
+    font-size: 12px;
+    margin: 0;
+}
+
+.letter-password-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid #a77c37;
+    border-radius: 3px;
+    background: #a77c37;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.letter-password-button:hover {
+    background: #8d682f;
+}
+
+.letter-password-button span {
+    font-size: 16px;
+}
+
+.letter-unlocked[hidden],
+.letter-locked[hidden] {
+    display: none !important;
+}
+
+.letter-unlocked {
+    animation: revealMessage 0.8s ease both;
+}
+
+.letter-unlocked .letter-message {
+    white-space: pre-line;
+}
+
+/* =====================================
+   ELEMENTOS DEPOIS DA ABERTURA
+===================================== */
+.after-open {
+    display: block;
+    opacity: 1;
+    margin: 30px auto 0;
+    animation: revealMessage 1s ease forwards;
+}
+
+
+.secret-message {
+    color: #d6b36a;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Botão para continuar */
+
+.continue-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 16px 30px;
+    border: 1px solid #d6b36a;
+    border-radius: 3px;
+    background: #d6b36a;
+    color: #101827;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.continue-button span {
+    font-size: 18px;
+}
+
+.continue-button:hover {
+    background: transparent;
+    color: #d6b36a;
+    box-shadow: 0 0 25px rgba(214, 179, 106, 0.25);
+}
+
+/* =====================================
+   ANIMAÇÃO DE ABERTURA
+===================================== */
+
+/* Abrir a aba */
+
+.envelope-toggle:checked ~ .envelope-click-area .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* Esconder o selo */
+
+.envelope-toggle:checked ~ .envelope-click-area .envelope-seal {
+    opacity: 0;
+}
+
+/* Transformar o envelope numa carta grande */
+
+.envelope-toggle:checked ~ .envelope-click-area .envelope {
+    width: min(560px, 92vw);
+    height: auto;
+    margin-top: 15px;
+}
+
+.envelope-toggle:checked ~ .envelope-click-area .letter {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    min-height: 400px;
+    padding: 40px 35px;
+    overflow: visible;
+    transform: translateY(0);
+    z-index: 7;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* Esconder as partes do envelope */
+
+.envelope-toggle:checked ~ .envelope-click-area .envelope-back,
+.envelope-toggle:checked ~ .envelope-click-area .envelope-front {
+    opacity: 0;
+}
+
+/* Depois de aberto, deixar de ser clicável */
+
+.envelope-toggle:checked ~ .envelope-click-area {
+    cursor: default;
+}
+
+/* Esconder a instrução */
+
+.envelope-toggle:checked ~ .click-hint {
+    display: none;
+}
+
+/* Animação da mensagem */
+
+@keyframes revealMessage {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   BOTÃO VOLTAR
+===================================== */
+
+.back-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid rgba(217, 183, 126, 0.45);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.back-button:hover {
+    background: rgba(217, 183, 126, 0.18);
+    border-color: #d9b77e;
+    transform: translateX(-3px);
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .envelope-screen {
+        padding: 30px 15px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .envelope {
+        height: 190px;
+    }
+
+    .envelope-toggle:checked ~ .envelope-click-area .letter {
+        min-height: 350px;
+        padding: 30px 22px;
+    }
+
+    .letter-message {
+        font-size: 14px;
+    }
+
+    .secret-message {
+        font-size: 15px;
+    }
+
+    .letter-locked {
+        min-height: 290px;
+    }
+
+    .letter-locked h2 {
+        font-size: 21px;
+    }
+
+    .letter-locked > p:not(.letter-label) {
+        font-size: 13px;
+    }
+
+    #letter-password-form {
+        max-width: 100%;
+    }
+}
+
+
+/* =====================================
+   AJUSTAR ESPAÇAMENTOS DA CARTA
+===================================== */
+
+/* Reduzir espaço interior da carta */
+.envelope-toggle:checked ~ .envelope-click-area .letter {
+    padding: 25px 35px 20px;
+}
+
+/* Aproximar o traço do texto */
+.letter-line {
+    margin: 8px auto 12px;
+}
+
+/* Evitar espaço extra antes da mensagem */
+.letter-message {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.letter-message p {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* Aproximar a assinatura do texto */
+.letter-signature {
+    margin-top: 15px;
+}
+
+/* Ajustes para telemóvel */
+@media (max-width: 480px) {
+    .envelope-toggle:checked ~ .envelope-click-area .letter {
+        padding: 22px 22px 15px;
+    }
+
+    .letter-signature {
+        margin-top: 12px;
+    }
+}

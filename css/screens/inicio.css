@@ -1,0 +1,132 @@
+
+/* =====================================
+   OPERAÇÃO CRIS — PÁGINA DE ENTRADA
+===================================== */
+
+.entry-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    color: white;
+}
+
+.entry-content {
+    width: min(100%, 600px);
+    margin: 0 auto;
+    text-align: center;
+    animation: entryEntrance 1s ease both;
+}
+
+.entry-eyebrow {
+    color: #d6b77a;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.entry-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 7vw, 48px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.entry-intro {
+    color: rgba(255,255,255,0.72);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 38px;
+}
+
+.password-form {
+    width: min(100%, 380px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.password-form label {
+    color: #e5c995;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.password-form input {
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid rgba(214,183,122,0.55);
+    border-radius: 30px;
+    outline: none;
+    background: rgba(255,255,255,0.06);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.password-form input::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+.password-form input:focus {
+    border-color: #d6b77a;
+    background: rgba(255,255,255,0.1);
+}
+
+.password-error {
+    min-height: 20px;
+    margin: 10px 0 15px;
+    color: #e5a69a;
+    font-size: 12px;
+}
+
+.password-button {
+    padding: 14px 25px;
+    border: 1px solid #d6b77a;
+    border-radius: 30px;
+    background: #d6b77a;
+    color: #17131b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.password-button:hover {
+    background: transparent;
+    color: #e5c995;
+    transform: translateY(-2px);
+}
+
+.password-button span {
+    margin-left: 8px;
+}
+
+@keyframes entryEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .entry-intro {
+        font-size: 14px;
+    }
+
+    .password-form input {
+        padding: 14px;
+    }
+}

@@ -1,0 +1,711 @@
+
+/* =====================================
+   OPERAÇÃO CRIS — OS QUATRO ELEMENTOS
+===================================== */
+
+.elements-screen {
+    min-height: 100vh;
+    position: relative;
+    padding: 45px 20px 80px;
+    color: white;
+}
+
+.elements-content {
+    width: min(100%, 1000px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.elements-eyebrow {
+    color: #d6b77a;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.elements-screen h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 8vw, 48px);
+    line-height: 1.15;
+    font-weight: normal;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.elements-intro {
+    max-width: 900px;
+    margin: 0 auto 45px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   GRELHA DAS CARTAS
+===================================== */
+
+.element-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    position: relative;
+    min-height: 300px;
+    perspective: 1400px;
+    transition: min-height 0.6s ease;
+}
+
+.element-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4.2;
+    max-height: 300px;
+    perspective: 1400px;
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1.6s cubic-bezier(.2,.7,.2,1);
+}
+
+.element-card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(214,183,122,0.75);
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+
+/* =====================================
+   FRENTE DA CARTA
+===================================== */
+
+.card-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 10px 22px;
+    background: #171b25;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.card-front img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.card-front:hover img {
+    transform: scale(1.06);
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(5,8,17,0.95),
+        rgba(5,8,17,0.08) 80%
+    );
+}
+
+.card-title {
+    position: relative;
+    z-index: 1;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 2.5vw, 25px);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.card-symbol {
+    position: relative;
+    z-index: 1;
+    font-size: 20px;
+}
+
+.card-activity-name {
+    display: none;
+    position: relative;
+    z-index: 1;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 8px;
+    color: #e5c995;
+}
+
+
+/* =====================================
+   VERSO DA CARTA
+===================================== */
+
+.card-back {
+    transform: rotateY(180deg);
+    background: radial-gradient(circle at center, #30303b, #10131d 85%);
+    padding: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card-back::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(214,183,122,0.35);
+    border-radius: 7px;
+    pointer-events: none;
+}
+
+.card-back-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.element-card.is-flipped .card-back-content {
+    opacity: 1;
+    transition-delay: 0.9s;
+}
+
+.card-back-label {
+    color: #d6b77a;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.card-back h2 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 2px 0;
+}
+
+.card-riddle {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.85);
+    white-space: pre-line;
+    margin: 2px 0;
+}
+
+.card-question {
+    color: #e5c995;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin: 2px 0;
+}
+
+.card-options {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 3px;
+}
+
+.card-options button {
+    min-height: 36px;
+    padding: 6px 5px;
+    border: 1px solid rgba(214,183,122,0.4);
+    border-radius: 7px;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-family: inherit;
+    font-size: 9px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.card-options button:hover:not(:disabled) {
+    background: rgba(214,183,122,0.18);
+    border-color: #d6b77a;
+}
+
+.card-feedback {
+    min-height: 16px;
+    margin: 2px 0 0;
+    font-size: 10px;
+    color: #e5b3a5;
+}
+
+.card-feedback.correct {
+    color: #b7d9b2;
+}
+
+
+/* =====================================
+   CARTA SELECCIONADA NO CENTRO
+===================================== */
+
+.element-cards.has-selection {
+    min-height: 570px;
+}
+
+.element-card.is-selected {
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    left: 50%;
+    width: min(350px, 88%);
+    height: 460px;
+    max-height: none;
+    aspect-ratio: auto;
+    transform: translateX(-50%);
+    animation: moveCardToCenter 0.9s ease both;
+}
+
+.element-card.is-selected .card-inner {
+    height: 100%;
+}
+
+.element-card.is-selected .card-face {
+    height: 100%;
+}
+
+@keyframes moveCardToCenter {
+    from {
+        opacity: 0.5;
+        transform: translateX(-50%) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+
+/* =====================================
+   CARTAS AINDA NÃO DESBLOQUEADAS
+===================================== */
+
+.element-card.is-locked {
+    opacity: 0.42;
+    filter: grayscale(0.6);
+}
+
+.element-card.is-complete {
+    opacity: 1;
+    filter: none;
+}
+
+.element-card.is-complete .card-front {
+    cursor: default;
+}
+
+
+/* =====================================
+   RESULTADO NO VERSO
+===================================== */
+
+.card-result-image {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+    border-radius: 7px;
+    margin: 2px 0;
+}
+
+.card-result-element {
+    color: #d6b77a;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin: 1px 0;
+}
+
+.card-result-title {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: normal;
+    margin: 2px 0;
+}
+
+.card-result-description {
+    font-size: 10px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.78);
+    margin: 2px 0;
+}
+
+.card-result-time {
+    display: inline-block;
+    margin: 3px 0;
+    padding: 5px 15px;
+    border: 1px solid rgba(214,183,122,0.55);
+    border-radius: 25px;
+    color: #e5c995;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.card-next-button {
+    display: block;
+    width: 100%;
+    padding: 9px 8px;
+    margin-top: 3px;
+    border: 1px solid #d6b77a;
+    border-radius: 6px;
+    background: #d6b77a;
+    color: #17131b;
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-next-button:hover {
+    background: transparent;
+    color: #e5c995;
+}
+
+
+/* =====================================
+   SURPRESA DA ÁGUA
+===================================== */
+
+.card-water-story {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 10px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.82);
+}
+
+.card-water-story p {
+    margin: 0;
+}
+
+.card-water-story strong {
+    color: #e5c995;
+}
+
+.card-water-highlight {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #e5c995;
+}
+
+
+/* =====================================
+   INDICAÇÃO E FINAL
+===================================== */
+
+.cards-instruction {
+    margin-top: 22px;
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+}
+
+.element-cards.all-revealed .element-card {
+    opacity: 1;
+    filter: none;
+}
+
+.element-cards.all-revealed .element-card .card-title {
+    font-size: clamp(14px, 2vw, 20px);
+}
+
+.element-cards.all-revealed .element-card .card-symbol {
+    display: none;
+}
+
+.element-cards.all-revealed .element-card .card-activity-name {
+    display: block;
+}
+
+
+/* =====================================
+   RESPONSIVO — TABLETS
+===================================== */
+
+@media (max-width: 700px) {
+
+    .element-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .element-card {
+        max-height: 230px;
+    }
+
+    .element-cards.has-selection {
+        min-height: 570px;
+    }
+
+    .element-card.is-selected {
+        width: min(430px, 94%);
+        height: 540px;
+    }
+
+    .card-back {
+        padding: 13px;
+    }
+
+    .card-result-image {
+        height: 110px;
+    }
+}
+
+
+/* =====================================
+   RESPONSIVO — TELEMÓVEIS
+===================================== */
+
+@media (max-width: 420px) {
+
+    .elements-screen {
+        padding: 65px 14px 60px;
+    }
+
+    .element-cards {
+        gap: 10px;
+    }
+
+    .element-card {
+        max-height: 190px;
+    }
+
+    .element-cards.has-selection {
+        min-height: 590px;
+    }
+
+    .element-card.is-selected {
+        height: 560px;
+    }
+
+    .card-back {
+        padding: 12px;
+    }
+
+    .card-back h2 {
+        font-size: 16px;
+    }
+
+    .card-riddle {
+        font-size: 11px;
+    }
+
+    .card-options {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .card-options button {
+        font-size: 9px;
+        min-height: 34px;
+    }
+
+    .card-result-image {
+        height: 95px;
+    }
+
+    .card-result-description {
+        font-size: 9px;
+    }
+
+    .card-water-story {
+        font-size: 9px;
+    }
+}
+
+
+/* =====================================
+   ACESSIBILIDADE
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-inner,
+    .element-card,
+    .card-back-content {
+        transition-duration: 0.01ms !important;
+    }
+
+    .element-card.is-selected {
+        animation: none;
+    }
+}
+
+
+/* =====================================
+   BOTÃO VOLTAR
+===================================== */
+
+.back-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid rgba(217, 183, 126, 0.45);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.back-button:hover {
+    background: rgba(217, 183, 126, 0.18);
+    border-color: #d9b77e;
+    transform: translateX(-3px);
+}
+
+
+/* =====================================
+   ANIMAÇÃO
+===================================== */
+
+@keyframes parkEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   ESTILOS DO PARQUE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .park-screen {
+        padding: 75px 15px 40px;
+    }
+
+    .park-intro {
+        font-size: 14px;
+    }
+
+    .park-image-area {
+        min-height: 240px;
+        margin-bottom: 40px;
+    }
+
+    .park-checklist {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .park-item {
+        min-height: 85px;
+        padding: 14px;
+    }
+
+    .park-item-text strong {
+        font-size: 13px;
+    }
+
+    .park-item-text small {
+        font-size: 10px;
+    }
+
+    .park-final-message p {
+        font-size: 17px;
+    }
+
+    .back-button {
+        top: 15px;
+        left: 15px;
+        padding: 9px 14px;
+        font-size: 10px;
+    }
+
+    .park-continue-button {
+        width: 100%;
+        padding: 14px 12px;
+        font-size: 10px;
+    }
+}
+
+
+/* =====================================
+   BOTÃO DA SURPRESA FINAL
+===================================== */
+
+.final-surprise-button {
+    margin: 35px auto 10px;
+    padding: 15px 30px;
+    display: block;
+    border: 1px solid #d6b477;
+    border-radius: 30px;
+    background: #d6b477;
+    color: #171717;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.final-surprise-button:hover {
+    transform: translateY(-3px);
+    background: #e5c994;
+}
+
+.final-surprise-button span {
+    margin-left: 8px;
+}
+
+.final-surprise-button[hidden] {
+    display: none;
+}
